@@ -3,65 +3,258 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ecommerce Clone</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-
-  <header class="navbar">
-    <div class="logo">ShopZone</div>
-    <nav>
-      <a href="#">Home</a>
-      <a href="#">Products</a>
-      <a href="#">Deals</a>
-      <a href="#">Cart</a>
-      <a href="#">Contact</a>
-    </nav>
-  </header>
-
-  <section class="hero">
-    <h1>Welcome to ShopZone</h1>
-    <p>Best deals on fashion, electronics, and more</p>
-    <button onclick="showMessage()">Shop Now</button>
-  </section>
-
-  <section class="products">
-    <h2>Featured Products</h2>
-    <div class="product-grid">
-      <div class="product-card">
-        <img src="https://via.placeholder.com/200" alt="Product 1">
-        <h3>Smart Watch</h3>
-        <p>₹1999</p>
-        <button>Add to Cart</button>
-      </div>
-
-      <div class="product-card">
-        <img src="https://via.placeholder.com/200" alt="Product 2">
-        <h3>Headphones</h3>
-        <p>₹1499</p>
-        <button>Add to Cart</button>
-      </div>
-
-      <div class="product-card">
-        <img src="https://via.placeholder.com/200" alt="Product 3">
-        <h3>Shoes</h3>
-        <p>₹2499</p>
-        <button>Add to Cart</button>
-      </div>
-
-      <div class="product-card">
-        <img src="https://via.placeholder.com/200" alt="Product 4">
-        <h3>Backpack</h3>
-        <p>₹999</p>
-        <button>Add to Cart</button>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2026 ShopZone. All rights reserved.</p>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-</html>
+  <title>Amazon Clone</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #eaeded; color: #111; }
+    a { text-decoration: none; color: inherit; }
+    .topbar {
+      background: #131921;
+      color: white;
+      padding: 10px 18px;
+      display: grid;
+      grid-template-columns: 180px 180px 1fr 260px 180px 100px 90px;
+      gap: 12px;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ff9900;
+      letter-spacing: 0.5px;
+    }
+    .logo span { color: #fff; }
+    .location small, .account small, .returns small { color: #ccc; display: block; font-size: 12px; }
+    .location strong, .account strong, .returns strong { font-size: 14px; }
+    .searchbar {
+      display: grid;
+      grid-template-columns: 120px 1fr 55px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: white;
+    }
+    .searchbar select, .searchbar input, .searchbar button {
+      border: none;
+      padding: 12px;
+      outline: none;
+      font-size: 14px;
+    }
+    .searchbar select { background: #f3f3f3; }
+    .searchbar button { background: #febd69; cursor: pointer; font-size: 18px; }
+    .nav2 {
+      background: #232f3e;
+      color: white;
+      display: flex;
+      gap: 18px;
+      padding: 10px 18px;
+      font-size: 14px;
+      overflow-x: auto;
+    }
+    .hero {
+      background: linear-gradient(to bottom, rgba(255,255,255,0), #eaeded 85%),
+        url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1600&q=80') center/cover;
+      height: 340px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 20px;
+    }
+    .hero-banner {
+      background: white;
+      padding: 14px 18px;
+      width: min(1200px, 100%);
+      text-align: center;
+      font-size: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .container {
+      width: min(1400px, 95%);
+      margin: -40px auto 30px;
+      position: relative;
+      z-index: 1;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: white;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-radius: 8px;
+    }
+    .card h3 { margin-bottom: 14px; font-size: 21px; }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .mini-item img {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .mini-item p { font-size: 13px; }
+    .see-more {
+      display: inline-block;
+      margin-top: 14px;
+      color: #007185;
+      font-size: 14px;
+    }
+    .products-section {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 30px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .filters button {
+      border: 1px solid #ddd;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    .filters button.active { background: #232f3e; color: white; }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .product {
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+    }
+    .product img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #cc0c39;
+      color: white;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+    .product h4 { font-size: 15px; min-height: 42px; margin-bottom: 8px; }
+    .rating { color: #ff9900; font-size: 14px; margin-bottom: 6px; }
+    .price { font-size: 24px; margin-bottom: 4px; }
+    .price sup { font-size: 12px; }
+    .mrp { font-size: 13px; color: #565959; margin-bottom: 10px; }
+    .product button {
+      padding: 10px;
+      border: none;
+      border-radius: 20px;
+      background: #ffd814;
+      cursor: pointer;
+      margin-top: auto;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 20px;
+      width: min(1400px, 95%);
+      margin: 0 auto 40px;
+    }
+    .cart {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      height: fit-content;
+      position: sticky;
+      top: 92px;
+    }
+    .cart h3 { margin-bottom: 16px; }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .cart-item img { width: 70px; height: 70px; object-fit: contain; }
+    .cart-item h5 { font-size: 13px; margin-bottom: 6px; }
+    .cart-item .controls { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+    .cart-item .controls button {
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid #ccc; background: white; cursor: pointer;
+    }
+    .subtotal { font-size: 20px; margin: 14px 0; }
+    .buy-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 20px;
+      background: #ffa41c;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .empty {
+      color: #666;
+      font-size: 14px;
+      padding: 10px 0;
+    }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #232f3e;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: .3s;
+      pointer-events: none;
+      z-index: 2000;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    footer {
+      background: #131a22;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 30px;
+    }
+    .signin-box {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 30px;
+    }
+    .signin-box input {
+      width: 100%; padding: 10px; margin: 8px 0 12px; border: 1px solid #ccc; border-radius: 6px;
+    }
+    .signin-box button {
+      background: #ffd814; border: none; padding: 10px 14px; border-radius: 20px; cursor: poi
