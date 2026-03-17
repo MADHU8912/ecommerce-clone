@@ -257,4 +257,298 @@
       width: 100%; padding: 10px; margin: 8px 0 12px; border: 1px solid #ccc; border-radius: 6px;
     }
     .signin-box button {
-      background: #ffd814; border: none; padding: 10px 14px; border-radius: 20px; cursor: poi
+      background: #ffd814; border: none; padding: 10px 14px; border-radius: 20px; cursor: pointer;
+    }
+    @media (max-width: 1200px) {
+      .topbar { grid-template-columns: 1fr; }
+      .layout { grid-template-columns: 1fr; }
+      .cart { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="logo">amazon<span>.clone</span></div>
+      <div class="location">
+        <small>Deliver to</small>
+        <strong id="deliverLocation">India</strong>
+      </div>
+      <div class="searchbar">
+        <select id="categorySelect">
+          <option value="all">All</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Home">Home</option>
+          <option value="Books">Books</option>
+        </select>
+        <input type="text" id="searchInput" placeholder="Search Amazon clone products" />
+        <button onclick="applyFilters()">🔍</button>
+      </div>
+      <div class="account">
+        <small>Hello, <span id="usernameText">Sign in</span></small>
+        <strong>Account & Lists</strong>
+      </div>
+      <div class="returns">
+        <small>Returns</small>
+        <strong>& Orders</strong>
+      </div>
+      <div><strong>Language</strong><br><small>EN</small></div>
+      <div><strong>Cart</strong> 🛒 <span id="cartCount">0</span></div>
+    </div>
+    <nav class="nav2">
+      <a href="#">All</a>
+      <a href="#productsSection">Today's Deals</a>
+      <a href="#productsSection">Customer Service</a>
+      <a href="#productsSection">Registry</a>
+      <a href="#productsSection">Gift Cards</a>
+      <a href="#productsSection">Sell</a>
+      <a href="#productsSection">Mobiles</a>
+      <a href="#productsSection">Fashion</a>
+      <a href="#productsSection">Electronics</a>
+      <a href="#productsSection">Home & Kitchen</a>
+    </nav>
+    <section class="hero">
+      <div class="hero-banner">You are on an Amazon clone demo website. Search products, filter categories, add items to cart, update quantity, and checkout demo.</div>
+    </section>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="grid">
+        <div class="card">
+          <h3>Revamp your home in style</h3>
+          <div class="mini-grid">
+            <div class="mini-item"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80"><p>Cushion covers</p></div>
+            <div class="mini-item"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80"><p>Figurines & decor</p></div>
+            <div class="mini-item"><img src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?auto=format&fit=crop&w=600&q=80"><p>Storage boxes</p></div>
+            <div class="mini-item"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80"><p>Lighting solutions</p></div>
+          </div>
+          <a class="see-more" href="#productsSection">Explore all</a>
+        </div>
+
+        <div class="card">
+          <h3>Appliances for your home</h3>
+          <div class="mini-grid">
+            <div class="mini-item"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80"><p>Air conditioners</p></div>
+            <div class="mini-item"><img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=600&q=80"><p>Refrigerators</p></div>
+            <div class="mini-item"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80"><p>Microwaves</p></div>
+            <div class="mini-item"><img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=600&q=80"><p>Washing machines</p></div>
+          </div>
+          <a class="see-more" href="#productsSection">See more</a>
+        </div>
+
+        <div class="card">
+          <h3>Starting ₹199 | Fashion picks</h3>
+          <div class="mini-grid">
+            <div class="mini-item"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"><p>T-shirts</p></div>
+            <div class="mini-item"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80"><p>Jeans</p></div>
+            <div class="mini-item"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80"><p>Dresses</p></div>
+            <div class="mini-item"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"><p>Shoes</p></div>
+          </div>
+          <a class="see-more" href="#productsSection">Shop now</a>
+        </div>
+
+        <div class="card">
+          <h3>Sign in for your best experience</h3>
+          <div class="signin-box" style="box-shadow:none;padding:0;margin:0;">
+            <label>Your name</label>
+            <input type="text" id="usernameInput" placeholder="Enter your name" />
+            <label>Delivery location</label>
+            <input type="text" id="locationInput" placeholder="Enter city or country" />
+            <button onclick="saveProfile()">Save Profile</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="layout">
+      <section id="productsSection" class="products-section">
+        <div class="section-head">
+          <h2>Top products for you</h2>
+          <div class="filters" id="filterButtons">
+            <button class="active" data-filter="all">All</button>
+            <button data-filter="Electronics">Electronics</button>
+            <button data-filter="Fashion">Fashion</button>
+            <button data-filter="Home">Home</button>
+            <button data-filter="Books">Books</button>
+          </div>
+        </div>
+        <div class="products" id="products"></div>
+      </section>
+
+      <aside class="cart">
+        <h3>Shopping Cart</h3>
+        <div id="cartItems"></div>
+        <div class="subtotal" id="subtotal">Subtotal (0 items): ₹0</div>
+        <button class="buy-btn" onclick="checkout()">Proceed to Buy</button>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <p>Amazon Clone Demo | Built with HTML, CSS and JavaScript</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const products = [
+      { id: 1, title: 'boAt Wireless Headphones', category: 'Electronics', price: 1499, mrp: 2999, rating: 4.4, image: 'https://m.media-amazon.com/images/I/61CGHv6kmWL._SL1500_.jpg', badge: 'Best Seller' },
+      { id: 2, title: 'Samsung 55" 4K Smart TV', category: 'Electronics', price: 42999, mrp: 59999, rating: 4.6, image: 'https://m.media-amazon.com/images/I/71rxiCYdFSL._SL1500_.jpg', badge: 'Deal' },
+      { id: 3, title: 'Apple iPhone 15', category: 'Electronics', price: 69999, mrp: 79999, rating: 4.8, image: 'https://m.media-amazon.com/images/I/71657TiFeHL._SX679_.jpg', badge: 'Limited Offer' },
+      { id: 4, title: 'Men Regular Fit T-Shirt', category: 'Fashion', price: 499, mrp: 999, rating: 4.1, image: 'https://m.media-amazon.com/images/I/61xZQXuL1JL._UY741_.jpg', badge: 'Amazon Choice' },
+      { id: 5, title: 'Women Casual Sneakers', category: 'Fashion', price: 1299, mrp: 2499, rating: 4.2, image: 'https://m.media-amazon.com/images/I/61utX8kBDlL._UY695_.jpg', badge: 'Trending' },
+      { id: 6, title: 'Non-Stick Cookware Set', category: 'Home', price: 1899, mrp: 3599, rating: 4.3, image: 'https://m.media-amazon.com/images/I/71Rr7lP7wVL._SL1500_.jpg', badge: 'Home Essential' },
+      { id: 7, title: 'Modern Table Lamp', category: 'Home', price: 899, mrp: 1499, rating: 4.0, image: 'https://m.media-amazon.com/images/I/61anA0xP3nL._SL1500_.jpg', badge: 'New Arrival' },
+      { id: 8, title: 'Atomic Habits Book', category: 'Books', price: 399, mrp: 699, rating: 4.8, image: 'https://m.media-amazon.com/images/I/81F90H7hnML.jpg', badge: 'Top Rated' },
+      { id: 9, title: 'Rich Dad Poor Dad', category: 'Books', price: 299, mrp: 499, rating: 4.7, image: 'https://m.media-amazon.com/images/I/81bsw6fnUiL.jpg', badge: 'Popular' },
+      { id: 10, title: 'Laptop Backpack', category: 'Fashion', price: 799, mrp: 1699, rating: 4.3, image: 'https://m.media-amazon.com/images/I/71gW0x0BfWL._SL1500_.jpg', badge: 'Value Deal' },
+      { id: 11, title: 'Noise Smart Watch', category: 'Electronics', price: 2499, mrp: 4999, rating: 4.2, image: 'https://m.media-amazon.com/images/I/61TapeOXotL._SL1500_.jpg', badge: 'Bestseller' },
+      { id: 12, title: 'Bedsheet Double Size', category: 'Home', price: 699, mrp: 1299, rating: 4.1, image: 'https://m.media-amazon.com/images/I/81g1W8xjQIL._SL1500_.jpg', badge: 'Budget Pick' }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('amazonCloneCart')) || [];
+    let selectedCategory = 'all';
+
+    function renderProducts() {
+      const productBox = document.getElementById('products');
+      const searchValue = document.getElementById('searchInput').value.toLowerCase();
+      const dropdownCategory = document.getElementById('categorySelect').value;
+
+      const filtered = products.filter(product => {
+        const categoryMatch = selectedCategory === 'all' || product.category === selectedCategory;
+        const dropdownMatch = dropdownCategory === 'all' || product.category === dropdownCategory;
+        const searchMatch = product.title.toLowerCase().includes(searchValue) || product.category.toLowerCase().includes(searchValue);
+        return categoryMatch && dropdownMatch && searchMatch;
+      });
+
+      productBox.innerHTML = filtered.map(product => `
+        <div class="product">
+          <img src="${product.image}" alt="${product.title}">
+          <span class="badge">${product.badge}</span>
+          <h4>${product.title}</h4>
+          <div class="rating">${'★'.repeat(Math.round(product.rating))} <span style="color:#555;">${product.rating}</span></div>
+          <div class="price"><sup>₹</sup>${product.price}</div>
+          <div class="mrp">M.R.P.: <s>₹${product.mrp}</s></div>
+          <button onclick="addToCart(${product.id})">Add to Cart</button>
+        </div>
+      `).join('');
+
+      if (!filtered.length) {
+        productBox.innerHTML = '<p>No products found.</p>';
+      }
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        const product = products.find(p => p.id === id);
+        cart.push({ ...product, quantity: 1 });
+      }
+      saveCart();
+      showToast('Item added to cart');
+    }
+
+    function changeQty(id, change) {
+      cart = cart.map(item => item.id === id ? { ...item, quantity: item.quantity + change } : item)
+                 .filter(item => item.quantity > 0);
+      saveCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem('amazonCloneCart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartItems = document.getElementById('cartItems');
+      const cartCount = document.getElementById('cartCount');
+      const subtotal = document.getElementById('subtotal');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.quantity * item.price, 0);
+
+      cartCount.textContent = totalItems;
+      subtotal.textContent = `Subtotal (${totalItems} items): ₹${totalPrice.toLocaleString()}`;
+
+      if (!cart.length) {
+        cartItems.innerHTML = '<div class="empty">Your cart is empty.</div>';
+        return;
+      }
+
+      cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.title}">
+          <div>
+            <h5>${item.title}</h5>
+            <div><strong>₹${item.price}</strong></div>
+            <div class="controls">
+              <button onclick="changeQty(${item.id}, -1)">-</button>
+              <span>${item.quantity}</span>
+              <button onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function applyFilters() {
+      renderProducts();
+    }
+
+    function checkout() {
+      if (!cart.length) {
+        showToast('Your cart is empty');
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + item.quantity * item.price, 0);
+      showToast(`Order placed successfully for ₹${total.toLocaleString()} (demo)`);
+      cart = [];
+      saveCart();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function saveProfile() {
+      const username = document.getElementById('usernameInput').value.trim();
+      const location = document.getElementById('locationInput').value.trim();
+
+      if (username) localStorage.setItem('amazonCloneUser', username);
+      if (location) localStorage.setItem('amazonCloneLocation', location);
+      loadProfile();
+      showToast('Profile saved');
+    }
+
+    function loadProfile() {
+      const savedUser = localStorage.getItem('amazonCloneUser');
+      const savedLocation = localStorage.getItem('amazonCloneLocation');
+      if (savedUser) document.getElementById('usernameText').textContent = savedUser;
+      if (savedLocation) document.getElementById('deliverLocation').textContent = savedLocation;
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderProducts);
+    document.getElementById('categorySelect').addEventListener('change', renderProducts);
+
+    document.querySelectorAll('#filterButtons button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filterButtons button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedCategory = btn.dataset.filter;
+        renderProducts();
+      });
+    });
+
+    loadProfile();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
